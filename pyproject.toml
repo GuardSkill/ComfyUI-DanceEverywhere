@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-dance-everywhere"
+description = "Composite a masked dancing person video onto any background image with foot-anchored placement and perspective-aware scaling — make your dancer appear anywhere."
+version = "1.0.0"
+license = {file = "LICENSE"}
+classifiers = [
+    "Operating System :: OS Independent",
+]
+dependencies = ["opencv-python", "pillow", "numpy"]
+
+[project.urls]
+Repository = "https://github.com/GuardSkill/ComfyUI-DanceEverywhere"
+"Bug Tracker" = "https://github.com/GuardSkill/ComfyUI-DanceEverywhere/issues"
+
+[tool.comfy]
+PublisherId = "guardskill"
+DisplayName = "Dance Everywhere"
+Icon = ""
+includes = []
