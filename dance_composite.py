@@ -123,8 +123,10 @@ class DanceVideoComposite:
         bH, bW = bg_np.shape[:2]
         tH, tW = person_np.shape[:2]
 
-        bg_x0 = max(0, paste_x);      bg_y0 = max(0, paste_y)
-        bg_x1 = min(bW, paste_x + tW); bg_y1 = min(bH, paste_y + tH)
+        bg_x0 = max(0, paste_x)
+        bg_y0 = max(0, paste_y)
+        bg_x1 = min(bW, paste_x + tW)
+        bg_y1 = min(bH, paste_y + tH)
 
         if bg_x0 >= bg_x1 or bg_y0 >= bg_y1:
             warnings.warn(
@@ -134,8 +136,10 @@ class DanceVideoComposite:
             )
             return result
 
-        p_x0 = bg_x0 - paste_x;  p_y0 = bg_y0 - paste_y
-        p_x1 = p_x0 + (bg_x1 - bg_x0); p_y1 = p_y0 + (bg_y1 - bg_y0)
+        p_x0 = bg_x0 - paste_x
+        p_y0 = bg_y0 - paste_y
+        p_x1 = p_x0 + (bg_x1 - bg_x0)
+        p_y1 = p_y0 + (bg_y1 - bg_y0)
 
         person_sl = person_np[p_y0:p_y1, p_x0:p_x1]   # [rH, rW, 3]
         mask_sl   = mask_np  [p_y0:p_y1, p_x0:p_x1]   # [rH, rW]
